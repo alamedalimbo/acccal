@@ -41,7 +41,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
    sh acccal_v1-XXxXXXX.sh
    ```
    
-- ** `X` could be any characters **
+- **`X` could be any characters**
 
 ---
 
