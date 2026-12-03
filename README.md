@@ -40,9 +40,11 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
    cd /sdcard/XXX
    sh acccal_v1-XXxXXXX.sh
    ```
+   
+**- `X` could be any characters **
 
 ---
-**| `X` could be any characters |**
+
 ## 🛠️ CLI Commands
 
 Once installed, you can manage `acccal` from any root shell (`su`):
