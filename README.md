@@ -20,7 +20,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Requirements
 
-* **Advanced Charging Controller (ACC)** and initialized
+* **Advanced Charging Controller (ACC)** installed and initialized
   * *if you can't choose which, go with [seyedehsanhadi/acc](https://www.github.com/seyedehsanhadi/acc)*
 * **Requirements on [vr-25/acc](https://www.github.com/vr-25/acc)**
 
