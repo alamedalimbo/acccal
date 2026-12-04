@@ -6,7 +6,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ---
 
-## ✨ Features
+## Features
 
 * **0 Background Processes:** Runs strictly via ACC's native `loopCmd` or `runCmdOnPause` hooks—zero battery drain and no background daemons.
 * **Modern ACC Compatible:** Uses `acc -f 100 -a` so ACC automatically applies and resumes your normal daily charging limits once 100% is reached.
@@ -18,15 +18,14 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ---
 
-## 📋 Requirements
+## Requirements
 
-* Rooted Android device (**Magisk**, **KernelSU**, or **APatch**)
 * **Advanced Charging Controller (ACC)** installed and initialized
-* Terminal app (such as **Termux**)
+* **Requirements on [vr-25/acc](https://www.github.com/vr-25/acc)**
 
 ---
 
-## 🚀 Installation & Upgrading
+## Installation & Upgrading
 
 > **Note:** Always use **v1.3 (Build 1302)** or newer. Older `v1.2` builds lack the `-a` auto-resume flag required by newer ACC forks. If you are upgrading from `v1.2`, simply run the new installer—your existing `cal.conf` settings will be preserved automatically.
 
@@ -42,9 +41,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ---
 
-## 🛠️ CLI Commands
-
-Once installed, you can manage `acccal` from any root shell (`su`):
+## CLI Commands
 
 | Command | Description |
 | :--- | :--- |
@@ -60,17 +57,6 @@ Once installed, you can manage `acccal` from any root shell (`su`):
 
 ---
 
-## ⚠️ Recommended Device Settings
-
-To prevent Android from blocking `acccal` during a scheduled 100% calibration, **disable any stock OS charging limiters** so only ACC manages charging:
-* **Samsung:** Disable *Battery Protection* (80% cap)
-* **Google Pixel:** Disable *Adaptive Charging*
-* **Xiaomi / Poco / Redmi:** Disable *Optimized Charging*
-* **OnePlus / Oppo / Realme:** Disable *Optimized Night Charging* / *80% Limit*
-* **Custom ROMs:** Disable built-in *Charging Control* in Settings → Battery
-
----
-
-## 🙌 Credits
-* **Script & Logic:** Created with Google Gemini
-* **ACC Core:** VR25 & Seyedehsanhadi (ACC fork)
+## Credits
+* **Script & Logic:** **Created with Google Gemini**
+* **ACC Core:** `vr-25` & `seyedehsanhadi`
