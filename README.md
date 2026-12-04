@@ -32,10 +32,10 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 1. Download the latest **acccal** installer to your `/sdcard/*` folder.
 
-3. Navigate to your Downloads *(or any)* folder and run the installer:
+2. Navigate to your Downloads *(or any)* folder and run the installer:
    ```sh
    cd /sdcard/*
-   sh acccal_v1-*.sh
+   su -c "sh acccal_v1-*.sh"
    ```
 
 *(Where `*` represents your folder path or release version characters)*
