@@ -30,15 +30,15 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 > **Note:** Always use **v1.3 (Build 1302)** or newer. Older `v1.2` builds lack the `-a` auto-resume flag required by newer ACC forks. If you are upgrading from `v1.2`, simply run the new installer—your existing `cal.conf` settings will be preserved automatically.
 
-1. Download the latest **acccal** installer to your `/sdcard/*` folder.
+1. Download the latest **acccal** installer to your `/sdcard` folder.
 
 2. Navigate to your Downloads *(or any)* folder and run the installer on your terminal:
-   ```sh
-   cd /sdcard/Download
-   su -c sh acccal_v1-*.sh
+      ```sh
+   su -c "sh /sdcard/<YOUR FOLDER>/acccal_v1-<YOUR VERSION>.sh"
    ```
+   *(Note: Replace `<YOUR FOLDER>` and `<YOUR VERSION>` with your actual folder and file version)*
+`
 
-*(Where `*` represents your release version characters)*
 
 ---
 
