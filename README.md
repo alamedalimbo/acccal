@@ -1,4 +1,4 @@
-# acccal — Zero-Daemon Auto-Calibration Manager for ACC
+# acccal — Auto-Calibration addon for ACC
 
 **`acccal`** is a lightweight, zero-background-process auto-calibration manager for rooted Android devices running **Advanced Charging Controller (ACC)** (including modern forks like **Seyedehsanhadi's ACC** and official **VR25** builds).
 
@@ -20,14 +20,15 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Requirements
 
-* **Advanced Charging Controller (ACC)** installed and initialized
+* **Advanced Charging Controller (ACC)** and initialized
+  * *if you can't choose which, go with [seyedehsanhadi/acc](https://www.github.com/seyedehsanhadi/acc)*
 * **Requirements on [vr-25/acc](https://www.github.com/vr-25/acc)**
 
 ---
 
 ## Installation & Upgrading
 
-> **Note:** Always use **v1.3 (Build 1302)** or newer. Older `v1.2` builds lack the `-a` auto-resume flag required by newer ACC forks. If you are upgrading from `v1.2`, simply run the new installer—your existing `cal.conf` settings will be preserved automatically.
+> **Note:** **v1.3 (Build 1302)** or newer is recommended (once tested and stable) over older **v1.3 builds** for ease of use.
 
 1. Download the latest **acccal** installer to your `/sdcard` folder.
 
@@ -36,7 +37,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
    su -c "sh /sdcard/<YOUR FOLDER>/acccal_v1-<YOUR VERSION>.sh"
    ```
    *(Note: Replace `<YOUR FOLDER>` and `<YOUR VERSION>` with your actual folder and file version)*
-`
+
 
 
 ---
