@@ -15,6 +15,9 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
   * **Monthly Mode:** Calibrates once per month on or after your chosen day (`01`–`28`).
+- **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`).
+- **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`).
+- **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`).
 * **Smart Failsafes:** Automatically detects kernel `cycle_count` resets, prevents duplicate triggers via a 12-hour cooldown, validates system clock sync, and backs up `config.txt` to `config.txt.bak` before touching anything.
 
 ---
@@ -54,6 +57,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
 | `acccal monthly <DD>` | Calibrate on or after day `DD` of each month (`01`–`28`) |
+| `acccal maxtemp <0-60>` *{build 1600+}* | Defer calibration if battery temp exceeds °C (`0` = off) |
+| `acccal fallbackdays <0-365>` *{build 1600+}* | Stalled-cycle backup timer in days (`0` = off, default `45`) |
 | `acccal now` | Force a one-time 100% calibration immediately and reset baseline |
 | `acccal log` | View calibration history and error logs (`acccal log clear` to wipe) |
 | `acccal off` | Pause auto-calibration and cleanly remove the ACC hook |
