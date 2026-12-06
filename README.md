@@ -10,7 +10,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 * **0 Background Processes:** Runs strictly via ACC's native `loopCmd` or `runCmdOnPause` hooks—zero battery drain and no background daemons.
 * **Modern ACC Compatible:** Uses `acc -f 100 -a` so ACC automatically applies and resumes your normal daily charging limits once 100% is reached.
-- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`) and get a status bar reminder to plug in when calibration is due (`notifycap`). {Build 1450+}
+- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`) *{Build 1400+}* and get a status bar reminder to plug in when calibration is due (`notifycap`). *{Build 1450+}*
 * **Flexible Trigger Modes:**
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
