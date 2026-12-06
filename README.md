@@ -47,7 +47,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | Command | Description |
 | :--- | :--- |
 | `acccal status` | Check active hook status, mode, and current vs. last calibrated cycle |
-| `acccal maxcap <%>` *{build 1400+}* | — Only auto-calibrate when plugged in at or below % (100 = off) |
+| `acccal maxcap <%>` *{build 1400+}* | Only auto-calibrate when plugged in at or below % (100 = off) |
 | `acccal notifycap <%>` *{build 1450+}* | Alert when unplugged at or below % and calibration is due (0 = off) |
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
