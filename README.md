@@ -15,7 +15,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
   * **Monthly Mode:** Calibrates once per month on or after your chosen day (`01`–`28`).
-- **Update the plugins/ bullet** to include edge-triggered plugins/ directory support alongside loopCmd and runCmdOnPause hooks for build 1520+
+- **Update the *plugins/* bullet** to include edge-triggered *plugins/* directory support alongside `loopCmd` and `runCmdOnPause` hooks for build 1520+
 - **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`).
 - **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`).
 - **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`).
