@@ -15,7 +15,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
   * **Monthly Mode:** Calibrates once per month on or after your chosen day (`01`–`28`).
-• **Update the plugins/ bullet** to include edge-triggered plugins/ directory support alongside loopCmd and runCmdOnPause hooks for build 1520+
+- **Update the plugins/ bullet** to include edge-triggered plugins/ directory support alongside loopCmd and runCmdOnPause hooks for build 1520+
 - **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`).
 - **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`).
 - **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`).
@@ -54,7 +54,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal status` | Check active hook status, mode, and current vs. last calibrated cycle |
 | `acccal maxcap <%>` *{build 1400+}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Only auto-calibrate when plugged in at or below `%` (`100` = off) |
 | `acccal notifycap <%>` *{build 1450+, Android 10+}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Alert when unplugged at or below `%` and calibration is due (`0` = off) |
-| `acccal hook <auto\|pause>` *{build 1520+}* | Switch between `auto` (ACC `plugins` / `loopCmd`) and `pause` (`runCmdOnPause`, default) |
+| `acccal hook <auto\|pause>` *{build 1520+}* | Switch between `auto` (ACC `plugins` / `loopCmd`, *{default on build 1605+}*) and `pause` (`runCmdOnPause`, *{default on before build 1605}*) |
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
 | `acccal monthly <DD>` | Calibrate on or after day `DD` of each month (`01`–`28`) |
