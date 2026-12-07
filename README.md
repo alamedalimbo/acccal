@@ -8,17 +8,16 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Features
 
-* **0 Background Processes:** Runs strictly via ACC's native `loopCmd` or `runCmdOnPause` hooks—zero battery drain and no background daemons.
+- **0 Background Processes:** Operates via ACC's native hooks (`plugins/` *{build 1520+}*, `loopCmd`, `runCmdOnPause`) for zero background drain.
 * **Modern ACC Compatible:** Uses `acc -f 100 -a` so ACC automatically applies and resumes your normal daily charging limits once 100% is reached.
-- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`) *{Build 1400+}* and get a status bar reminder to plug in when calibration is due (`notifycap`). *{Build 1450+}*
+- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`) *{build 1400+}* and get a status bar reminder to plug in when calibration is due (`notifycap`). *{build 1450+}*
 * **Flexible Trigger Modes:**
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
   * **Monthly Mode:** Calibrates once per month on or after your chosen day (`01`–`28`).
-- **Update the *plugins/* bullet** to include edge-triggered *plugins/* directory support alongside `loopCmd` and `runCmdOnPause` hooks for build 1520+
-- **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`).
-- **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`).
-- **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`).
+- **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`). *{build 1601+}*
+- **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`). *{build 1601+}*
+- **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`). *{build 1601+}*
 * **Smart Failsafes:** Automatically detects kernel `cycle_count` resets, prevents duplicate triggers via a 12-hour cooldown, validates system clock sync, and backs up `config.txt` to `config.txt.bak` before touching anything.
 
 ---
@@ -33,7 +32,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Installation & Upgrading
 
-> **Note:** **v1-3-dev (Build 1302)** or newer is recommended (stable potential)  over **earlier builds** for ease of use.
+> **Note:** **v1-3-dev (build 1302)** or newer is recommended (stable potential)  over **earlier builds** for ease of use.
 
 1. Download the latest **acccal** installer to your `/sdcard` folder.
 
