@@ -33,7 +33,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 ## Installation & Upgrading
 
 > [!NOTE]
-> **v1-7-rc1 (build 1736)** or newer is recommended over earlier builds.
+> **v1-7-rc1 (build 1737)** or newer is recommended over earlier builds.
 
 1. Download the latest **acccal** installer to your `/sdcard` folder.
 
