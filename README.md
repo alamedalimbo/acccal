@@ -1,5 +1,5 @@
 # acccal — Auto-Calibration addon for ACC
-![info](https://img.shields.io/badge/coverage-95%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201738%2B-00FF67)
+![info](https://img.shields.io/badge/coverage-95%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201741%2B-00FF67)
 
 
 
