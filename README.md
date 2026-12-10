@@ -78,6 +78,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal maxcap <1-100>` <details> *{build 1400+}* </details> | <details><summary>Requires</summary>*(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Only auto-calibrate when plugged in at or below `%` (`100` = off) |
 | `acccal maxtemp <0-60>` <details> *{build 1600+}* </details> | Defer calibration if battery temp exceeds °C (`0` = off) |
 | `acccal notifycap <0-50>` <details> *{build 1450+, **Android 10+**}* </details> | <details><summary>Requires</summary>*(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)*</details> Alert when unplugged at or below `%` and calibration is due (`0` = off) |
+| `acccal startnotify <0\|1>` <details> *{build 1741+}* </details> | Notify when 100% calibration starts (`0` = off, `1` = on) |
 | `acccal on` | Re-enable auto-calibration and attach the ACC hook |
 | `acccal off` | Pause auto-calibration and cleanly remove the ACC hook |
 | `acccal now [--force]` | Force a one-time 100% calibration immediately and reset baseline (`--force` <details><summary>in build</summary>{build 1528+}</details> arms a 100% calibration while unplugged that activates once you plug in (and updates baselines after reaching >= 99%) <details><summary>in build</summary>{build 1733+}</details>) |
