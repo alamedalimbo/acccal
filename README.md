@@ -32,7 +32,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Installation & Upgrading
 
-> **Note:** **v1-3-dev (build 1302)** or newer is recommended (stable potential)  over **earlier builds** for ease of use.
+> [!NOTE]
+> **v1-7-rc1 (build 1736)** or newer is recommended over earlier builds.
 
 1. Download the latest **acccal** installer to your `/sdcard` folder.
 
@@ -42,7 +43,17 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
    ```
    *(Note: Replace `<YOUR FOLDER>` and `<YOUR VERSION>` with your actual folder and file version)*
 
+### Quick Start & Troubleshooting
 
+- **Recommended safety guards:**
+  ```sh
+  su -c "acccal maxtemp 40"      # Pause calibration above 40°C (auto mode)
+  su -c "acccal notifycap 15"    # Alert at 15% when unplugged & due (auto mode)
+  ```
+- **Cancel an active 100% calibration early:**
+  ```sh
+  su -c "acccal off && acc -f 0 && acccal on"
+  ```
 
 ---
 
@@ -51,8 +62,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | Command | Description |
 | :--- | :--- |
 | `acccal status` | Check active hook status, mode, and current vs. last calibrated cycle |
-| `acccal maxcap <%>` *{build 1400+}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Only auto-calibrate when plugged in at or below `%` (`100` = off) |
-| `acccal notifycap <%>` *{build 1450+, Android 10+}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Alert when unplugged at or below `%` and calibration is due (`0` = off) |
+| `acccal maxcap <1-100>` *{build 1400+}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Only auto-calibrate when plugged in at or below `%` (`100` = off) |
+| `acccal notifycap <0-50>` *{build 1450+, **Android 10+**}* | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Alert when unplugged at or below `%` and calibration is due (`0` = off) |
 | `acccal hook <auto\|pause>` *{build 1520+}* | Switch between `auto` (ACC `loop` `: $(... edgecheck)` *{build 1610+}* / `loopCmd`, *{default on build 1605+}*) and `pause` (`runCmdOnPause`, *{default on before build 1605}*) |
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
@@ -60,6 +71,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal maxtemp <0-60>` *{build 1600+}* | Defer calibration if battery temp exceeds °C (`0` = off) |
 | `acccal fallbackdays <0-365>` *{build 1600+}* | Stalled-cycle backup timer in days (`0` = off, default `45`) |
 | `acccal now [--force]` | Force a one-time 100% calibration immediately and reset baseline (`--force` {build 1528+} arms a 100% calibration while unplugged that activates once you plug in (and updates baselines after reaching >= 99%) {build 1733–1736}) |
+| `acccal testnotify` | Send a test low-battery calibration notification immediately *{build 1450+}*|
+| `acccal plugcheck` | Run a schedule check immediately |
 | `acccal log` | View calibration history and error logs (`acccal log clear` to wipe) |
 | `acccal off` | Pause auto-calibration and cleanly remove the ACC hook |
 | `acccal on` | Re-enable auto-calibration and attach the ACC hook |
