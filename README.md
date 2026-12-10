@@ -1,4 +1,8 @@
 # acccal — Auto-Calibration addon for ACC
+![info](https://img.shields.io/badge/coverage-94%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201738%2B-00FF67)
+
+
+
 
 **`acccal`** is a lightweight, zero-background-process auto-calibration manager for rooted Android devices running **Advanced Charging Controller (ACC)** (including modern forks like **Seyedehsanhadi's ACC** and official **VR25** builds).
 
@@ -10,7 +14,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 - **0 Background Processes:** Operates via ACC's native hooks (`loop` `: $(... edgecheck)` *{build 1610+}*, `loopCmd`, `runCmdOnPause`) for zero background drain.
 * **Modern ACC Compatible:** Uses `acc -f 100 -a` so ACC automatically applies and resumes your normal daily charging limits once 100% is reached.
-- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`) *{build 1400+}* and get a status bar reminder to plug in when calibration is due (`notifycap`). *{build 1450+}*
+- **Smart Charge Guards & Alerts:** Restrict auto-calibration to low plug-in percentages (`maxcap`, *default is 60%*) *{build 1400+}* and get a status bar reminder to plug in when calibration is due (`notifycap`). *{build 1450+}*
 * **Flexible Trigger Modes:**
   * **Cycles Mode (Default):** Calibrates every **25 battery cycles** (with a built-in 45-day stalled-cycle safety net).
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
@@ -65,8 +69,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | Command | Description |
 | :--- | :--- |
 | `acccal status` | Check active hook status, mode, and current vs. last calibrated cycle |
-| `acccal maxcap <1-100>` <details> *{build 1400+}* </details> | <details> *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Only auto-calibrate when plugged in at or below `%` (`100` = off) |
-| `acccal notifycap <0-50>` <details> *{build 1450+, **Android 10+**}* </details> | *<details> (Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Alert when unplugged at or below `%` and calibration is due (`0` = off) |
+| `acccal maxcap <1-100>` <details> *{build 1400+}* </details> | <details><summary>Requires</summary>*(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Only auto-calibrate when plugged in at or below `%` (`100` = off) |
+| `acccal notifycap <0-50>` <details> *{build 1450+, **Android 10+**}* </details> | <details><summary>Requires</summary>*(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)*</details> Alert when unplugged at or below `%` and calibration is due (`0` = off) |
 | `acccal hook <auto\|pause>` <details> *{build 1520+}* </details> | 2 (1 legacy) choices --- 1.`auto` <details> (ACC `loop` `: $(... edgecheck)` *{build 1610+}* / `loopCmd` *{default on build 1605+}*) </details> 2.`pause` <details> (`runCmdOnPause`, *{default on before build 1605}*) </details> |
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
