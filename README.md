@@ -1,5 +1,5 @@
 # acccal — Auto-Calibration addon for ACC
-![info](https://img.shields.io/badge/coverage-94%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201738%2B-00FF67)
+![info](https://img.shields.io/badge/coverage-95%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201738%2B-00FF67)
 
 
 
@@ -64,7 +64,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ---
 
-## CLI Commands
+## CLI Preview Commands
+*For all commands, install the `.sh` and run `acccal --help`.*
 
 | Command | Description |
 | :--- | :--- |
@@ -78,9 +79,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal maxtemp <0-60>` <details> *{build 1600+}* </details> | Defer calibration if battery temp exceeds °C (`0` = off) |
 | `acccal fallbackdays <0-365>` <details> *{build 1600+}* </details> | Stalled-cycle backup timer in days (`0` = off, default `45`) |
 | `acccal now [--force]` | Force a one-time 100% calibration immediately and reset baseline (`--force` <details><summary>in build</summary>{build 1528+}</details> arms a 100% calibration while unplugged that activates once you plug in (and updates baselines after reaching >= 99%) <details><summary>in build</summary>{build 1733+}</details>) |
-| `acccal testnotify` | Send a test low-battery calibration notification immediately <details> *{build 1450+}* </details> |
-| `acccal plugcheck` | Run a schedule check immediately |
-| `acccal log` | View calibration history and error logs (`acccal log clear` to wipe) |
+| `acccal testnotify` <details> *{build 1450+}* </details> | Send a test low-battery calibration notification immediately  |
+| `acccal log` | View calibration history and error logs (auto-trims to 200 lines when exceeding 250; `acccal log clear` to wipe) |
 | `acccal off` | Pause auto-calibration and cleanly remove the ACC hook |
 | `acccal on` | Re-enable auto-calibration and attach the ACC hook |
 | `acccal uninstall [--all]` | Remove hook & script (`--all` to wipe config/logs) |
