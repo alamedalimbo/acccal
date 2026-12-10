@@ -65,8 +65,8 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | Command | Description |
 | :--- | :--- |
 | `acccal status` | Check active hook status, mode, and current vs. last calibrated cycle |
-| `acccal maxcap <1-100>` <details> *{build 1400+}* </details> | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Only auto-calibrate when plugged in at or below `%` (`100` = off) |
-| `acccal notifycap <0-50>` <details> *{build 1450+, **Android 10+**}* </details> | *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* Alert when unplugged at or below `%` and calibration is due (`0` = off) |
+| `acccal maxcap <1-100>` <details> *{build 1400+}* </details> | <details> *(Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Only auto-calibrate when plugged in at or below `%` (`100` = off) |
+| `acccal notifycap <0-50>` <details> *{build 1450+, **Android 10+**}* </details> | *<details> (Requires `acccal hook auto` **{build 1520+}** or `loopCmd`)* </details> Alert when unplugged at or below `%` and calibration is due (`0` = off) |
 | `acccal hook <auto\|pause>` <details> *{build 1520+}* </details> | 2 (1 legacy) choices --- 1.`auto` <details> (ACC `loop` `: $(... edgecheck)` *{build 1610+}* / `loopCmd` *{default on build 1605+}*) </details> 2.`pause` <details> (`runCmdOnPause`, *{default on before build 1605}*) </details> |
 | `acccal cycle <N>` | Calibrate every `N` battery cycles (e.g., `acccal cycle 25`) |
 | `acccal days <N>` | Calibrate every `N` days (e.g., `acccal days 30`) |
