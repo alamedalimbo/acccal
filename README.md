@@ -36,11 +36,11 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 
 ## Installation & Upgrading
 
-> [!NOTE]
-> **v1-7-rc2 (build 1742)** or newer is recommended over earlier builds.
-
 > [!WARNING]
 > **On Newer Pixel / Tensor Devices:** Use `acccal hook auto` only. Devices using `google,charger` (`charge_stop_level`) bypass `runCmdOnPause`, so `hook pause` will not trigger. ***{build 1610+}***
+
+> [!NOTE]
+> **Practical** releases are preferred for hassle-free automatic use, while `rc` builds may have purposes even if not **TESTED YET** *(`beta` and earlier builds are kept for source reference only; device compatibility may vary)*.
 
 1. Download the latest **acccal** installer to your `/sdcard` folder.
 
