@@ -1,5 +1,5 @@
 # acccal — Auto-Calibration addon for ACC
-![info](https://img.shields.io/badge/coverage-95%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201741%2B-00FF67)
+![info](https://img.shields.io/badge/coverage-95%25-brightgreen)![inf](https://img.shields.io/badge/as%20of%20build%201742%2B-00FF67)
 
 
 
@@ -20,7 +20,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
   * **Days Mode:** Calibrates strictly every **N days** (ideal for Samsung/Huawei kernels that hide `cycle_count`).
   * **Monthly Mode:** Calibrates once per month on or after your chosen day (`01`–`28`).
 - **Thermal Calibration Guard (`maxtemp`):** Defers 100% calibration without consuming cooldowns if battery temperature exceeds your threshold (`0-60°C`, tenths-of-°C precision) and automatically retries mid-charge once cooled. *{build 1601+, tenths-of-°C & retry on build 1610–1701}*
-- **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`). *{build 1601+}*
+- **24-Hour Completion Verification:** Tracks triggered calibrations (`cal_verify_pending`) and logs confirmation (`>= 99%`) or expiration warnings (`> 24h`). *{build 1601+}* (plus reported charge_full mAh capacity *{build 1742+}*)
 - **Configurable Stalled-Cycle Safety Net (`fallbackdays`):** Customizes or disables (`0-365`) the elapsed-days backup trigger in `cycle` mode (default `45`). *{build 1601+}*
 - **Smart Failsafes:** Automatically detects kernel `cycle_count` resets, prevents duplicate triggers via a 12-hour cooldown *(no false lockout on failed `acc` runs in build 1607+)* and atomic concurrency lock *{build 1700+}*, uses atomic config writes *{build 1700+}*, validates system clock sync, and backs up `config.txt` to `config.txt.bak` before touching anything.
 
@@ -37,7 +37,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 ## Installation & Upgrading
 
 > [!NOTE]
-> **v1-7-rc2 (build 1738)** or newer is recommended over earlier builds.
+> **v1-7-rc2 (build 1742)** or newer is recommended over earlier builds.
 
 > [!WARNING]
 > **On Newer Pixel / Tensor Devices:** Use `acccal hook auto` only. Devices using `google,charger` (`charge_stop_level`) bypass `runCmdOnPause`, so `hook pause` will not trigger. ***{build 1610+}***
@@ -82,7 +82,7 @@ When you cap your daily charge at 80%–85% using ACC, Android's battery fuel ga
 | `acccal on` | Re-enable auto-calibration and attach the ACC hook |
 | `acccal off` | Pause auto-calibration and cleanly remove the ACC hook |
 | `acccal now [--force]` | Force a one-time 100% calibration immediately and reset baseline (`--force` <details><summary>in build</summary>{build 1528+}</details> arms a 100% calibration while unplugged that activates once you plug in (and updates baselines after reaching >= 99%) <details><summary>in build</summary>{build 1733+}</details>) |
-| `acccal uninstall [--all]` | Remove hook & script (`--all` to wipe config/logs) |
+| `acccal uninstall [--all]` | Remove hook & script (`--all` to wipe config, logs and backups) |
 
 ---
 
